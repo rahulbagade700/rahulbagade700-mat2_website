@@ -1,0 +1,862 @@
+<%- include("navbar.ejs") %>
+
+    <style>
+        
+        /* Hero Section */
+        .blog-hero {
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(132, 120, 226, 0.8) 0%, rgba(51, 33, 27, 0.8) 100%), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M10,10 Q25,5 40,10 T70,10 Q55,15 40,10 T10,10 Z" fill="none" stroke="%23D4AF37" stroke-width="0.3" opacity="0.5"/></svg>');
+            background-size: 400px, 300px;
+            padding-top: 80px;
+        }
+        
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            padding: 0 20px;
+            z-index: 2;
+        }
+        
+        .hero-content h1 {
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 1rem;
+            font-family: 'Merriweather', serif;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            animation: fadeInDown 1s ease;
+        }
+        
+        .hero-content p {
+            font-size: 1.5rem;
+            color: var(--light-gold);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease;
+        }
+        
+        /* Blog Content */
+        .blog-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+            display: grid;
+            /* grid-template-columns: 1fr 350px; */
+            gap: 50px;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--maroon);
+            font-family: 'Merriweather', serif;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--gold), var(--orange));
+            border-radius: 2px;
+        }
+        
+        /* Featured Posts */
+        .featured-posts {
+            margin-bottom: 5rem;
+        }
+        
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .featured-post {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        
+        .featured-post:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        
+        .post-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .post-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .featured-post:hover .post-image img {
+            transform: scale(1.1);
+        }
+        
+        .post-category {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--gold);
+            color: var(--maroon);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            z-index: 2;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .post-content {
+            padding: 25px;
+        }
+        
+        .post-date {
+            color: var(--teal);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .post-content h3 {
+            font-size: 1.8rem;
+            color: var(--maroon);
+            margin-bottom: 15px;
+            font-family: 'Merriweather', serif;
+        }
+        
+        .post-excerpt {
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        .read-more {
+            background: var(--maroon);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+        }
+        
+        .read-more:hover {
+            background: var(--dark-maroon);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Blog Grid */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .blog-post {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .blog-post:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .blog-image {
+            height: 280px;
+            overflow: hidden;
+        }
+        
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .blog-post:hover .blog-image img {
+            transform: scale(1.1);
+        }
+        
+        .blog-content-inner {
+            padding: 20px;
+        }
+        
+        .blog-date {
+            color: var(--teal);
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+        
+        .blog-content-inner h3 {
+            font-size: 1.4rem;
+            color: var(--maroon);
+            margin-bottom: 10px;
+            font-family: 'Merriweather', serif;
+        }
+        
+        .blog-excerpt {
+            color: #555;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Sidebar */
+        .blog-sidebar {
+            position: sticky;
+            top: 120px;
+            height: fit-content;
+        }
+        
+        .sidebar-widget {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        
+        .widget-title {
+            font-size: 1.5rem;
+            color: var(--maroon);
+            margin-bottom: 20px;
+            font-family: 'Merriweather', serif;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .widget-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--gold);
+        }
+        
+        .search-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 30px;
+            border: 2px solid var(--light-gold);
+            font-size: 1rem;
+            outline: none;
+            padding-right: 50px;
+        }
+        
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background: var(--maroon);
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .search-btn:hover {
+            background: var(--dark-maroon);
+            transform: scale(1.05);
+        }
+        
+        .categories-list {
+            list-style: none;
+        }
+        
+        .categories-list li {
+            padding: 12px 0;
+            border-bottom: 1px dashed rgba(139, 0, 0, 0.1);
+        }
+        
+        .categories-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .categories-list a {
+            color: #555;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .categories-list a:hover {
+            color: var(--maroon);
+            padding-left: 5px;
+        }
+        
+        .categories-list span {
+            background: var(--light-gold);
+            color: var(--maroon);
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        .recent-posts {
+            list-style: none;
+        }
+        
+        .recent-post {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed rgba(139, 0, 0, 0.1);
+        }
+        
+        .recent-post:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .recent-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .recent-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .recent-content h4 {
+            font-size: 1.1rem;
+            color: var(--maroon);
+            margin-bottom: 5px;
+        }
+        
+        .recent-content .post-date {
+            font-size: 0.8rem;
+        }
+        
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tag {
+            background: var(--light-gold);
+            color: var(--maroon);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .tag:hover {
+            background: var(--maroon);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* Newsletter */
+        .newsletter-widget {
+            background: linear-gradient(135deg, var(--maroon) 0%, var(--red) 100%);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            border-radius: 15px;
+        }
+        
+        .newsletter-widget h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .newsletter-widget p {
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .newsletter-form input {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 30px;
+            border: none;
+            font-size: 1rem;
+            outline: none;
+            margin-bottom: 15px;
+        }
+        
+        .subscribe-btn {
+            background: var(--gold);
+            color: var(--maroon);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .subscribe-btn:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        
+        .page-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            color: var(--maroon);
+            text-decoration: none;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .page-link:hover, .page-link.active {
+            background: var(--maroon);
+            color: white;
+            transform: translateY(-5px);
+        }
+        
+        /* Footer */
+        footer {
+            background: #2a0a0a;
+            color: white;
+            padding: 4rem 2rem 2rem;
+            position: relative;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: var(--gold);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--orange);
+        }
+        
+        .footer-column p, .footer-column a {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background: var(--gold);
+            color: var(--maroon);
+            transform: translateY(-5px);
+        }
+        
+        .map-placeholder {
+            width: 100%;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            padding-top: 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .floating-diya {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            font-size: 2.5rem;
+            color: var(--gold);
+            animation: float 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.8));
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.3rem;
+            }
+            
+            .blog-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .blog-sidebar {
+                position: static;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .blog-hero {
+                height: 40vh;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+
+
+    <!-- Hero Section -->
+    <section class="blog-hero">
+        <div class="hero-content">
+            <h1>MatCraft Blog</h1>
+            <p>Inspiration, Tips & Trends in Custom Mat Printing</p>
+        </div>
+    </section>
+
+    <!-- Blog Content -->
+    <div class="blog-content">
+        <main class="blog-main">
+            
+            <!-- Featured Posts -->
+            <section class="featured-posts">
+                <h2 class="section-title">Featured Articles</h2>
+                
+                <div class="featured-grid">
+
+                    <!-- Featured Post 1 -->
+                    <!-- <div class="featured-post">
+                        <div class="post-image">
+                            <img src="https://m.media-amazon.com/images/I/81wvPXmY45L._UF1000,1000_QL80_.jpg" alt="Design Trends">
+                            <div class="post-category">Design Trends</div>
+                        </div>
+                        <div class="post-content">
+                            <div class="post-date"><i class="far fa-calendar-alt"></i> June 15, 2025</div>
+                            <h3>Top 10 Mat Design Trends for Indian Weddings in 2025</h3>
+                            <p class="post-excerpt">Discover the latest trends in wedding mat designs, from personalized couple names to intricate mandala patterns that are making waves this season.</p>
+                            <a href="/blog_details" class="read-more">Read More</a>
+                        </div>
+                    </div> -->
+                    
+                    <!-- Featured Post 2 -->
+                <!-- <div class="featured-post">
+    <div class="post-image">
+        <video src="/applying-rubber-mat-to-cardboard-with-glue-SBV-352467653-preview.mp4" controls muted poster="/images/video-thumbnail.jpg" style="width: 100%; height: auto; border-radius: 10px;"></video>
+
+        <img src="" alt="Materials Guide"> -->
+        <!-- <div class="post-category">Materials Guide</div>
+    </div>
+    <div class="post-content">
+        <div class="post-date"><i class="far fa-calendar-alt"></i> May 28, 2025</div>
+        <h3>Choosing the Right Material for Your Custom Mat</h3>
+        <p class="post-excerpt">Jute, cotton, coir, or bamboo? Our comprehensive guide helps you select the perfect material for your custom printed mat based on usage and location.</p>
+        <a href="#" class="read-more">Read More</a>
+    </div>
+</div> --> 
+
+
+                </div>
+            </section>
+            
+            <!-- Blog Grid -->
+            <section>
+                <h2 class="section-title">Latest Designs in Printed Mats</h2>
+                
+                <div class="blog-grid">
+
+                    <!-- Blog Post 1 -->
+                    <div class="blog-post">
+                        <div class="blog-image">
+                            <img src="https://png.pngtree.com/png-vector/20250302/ourlarge/pngtree-an-islamic-prayer-mat-placed-alongside-beads-for-a-spiritual-setting-png-image_15684535.png" alt="Pooja Mats">
+                        </div>
+                        <div class="blog-content-inner">
+                            <div class="blog-date"><i class="far fa-calendar-alt"></i> July 10, 2025</div>
+                            <h3>Sacred Designs: Creating Meaningful Puja Mats</h3>
+                            <p class="blog-excerpt">Explore how traditional symbols and sacred geometry can transform your prayer space with custom pooja mats.</p>
+                            <a href="#" class="read-more">Read More</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Blog Post 2 -->
+                    <div class="blog-post">
+                        <div class="blog-image">
+                            <img src="https://png.pngtree.com/png-vector/20240611/ourlarge/pngtree-mats-for-yoga-png-image_12633416.png" alt="Eco Printing">
+                        </div>
+                        <div class="blog-content-inner">
+                            <div class="blog-date"><i class="far fa-calendar-alt"></i> July 3, 2025</div>
+                            <h3>Eco-Friendly Printing: Sustainable Mat Solutions</h3>
+                            <p class="blog-excerpt">Learn about our commitment to environmentally friendly printing processes and sustainable materials.</p>
+                            <a href="#" class="read-more">Read More</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Blog Post 3 -->
+                    <div class="blog-post">
+                        <div class="blog-image">
+                            <img src="https://png.pngtree.com/thumb_back/fw800/background/20240914/pngtree-yoga-mats-and-accessories-on-wooden-background-image_16205674.jpg" alt="Kids Mats">
+                        </div>
+                        <div class="blog-content-inner">
+                            <div class="blog-date"><i class="far fa-calendar-alt"></i> June 25, 2025</div>
+                            <h3>Fun & Educational: Custom Mats for Children's Rooms</h3>
+                            <p class="blog-excerpt">Discover creative ideas for custom mats that make learning fun for kids while adding color to their spaces.</p>
+                            <a href="#" class="read-more">Read More</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Blog Post 4 -->
+                    <div class="blog-post">
+                        <div class="blog-image">
+                            <img src="https://png.pngtree.com/png-vector/20250513/ourlarge/pngtree-realistic-prayer-mat-png-image_16252112.png" alt="Festival Mats">
+                        </div>
+                        <div class="blog-content-inner">
+                            <div class="blog-date"><i class="far fa-calendar-alt"></i> June 18, 2025</div>
+                            <h3>Festival Special: Diwali Mat Design Ideas</h3>
+                            <p class="blog-excerpt">Get inspired with stunning Diwali mat designs featuring diyas, rangoli patterns, and festive motifs.</p>
+                            <a href="#" class="read-more">Read More</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Blog Post 5 -->
+                    <div class="blog-post">
+                        <div class="blog-image">
+                            <img src="https://png.pngtree.com/png-vector/20250731/ourlarge/pngtree-colorful-rolled-yoga-mats-in-a-pyramid-stack-png-image_16945630.webp" alt="Business Mats">
+                        </div>
+                        <div class="blog-content-inner">
+                            <div class="blog-date"><i class="far fa-calendar-alt"></i> June 8, 2025</div>
+                            <h3>Branding with Mats: Corporate Gifting Solutions</h3>
+                            <p class="blog-excerpt">How custom printed mats can elevate your corporate branding and make memorable gifts for clients.</p>
+                            <a href="#" class="read-more">Read More</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Blog Post 6 -->
+                    <div class="blog-post">
+                        <div class="blog-image">
+                            <img src="https://m.media-amazon.com/images/I/816WLeUUc+L._UF350,350_QL80_.jpg" alt="Care Tips">
+                        </div>
+                        <div class="blog-content-inner">
+                            <div class="blog-date"><i class="far fa-calendar-alt"></i> May 30, 2025</div>
+                            <h3>Maintenance Guide: Keeping Your Mats Beautiful</h3>
+                            <p class="blog-excerpt">Simple care tips to maintain the vibrancy and longevity of your custom printed mats for years to come.</p>
+                            <a href="#" class="read-more">Read More</a>
+                        </div>
+                    </div>
+
+                </div>
+                
+                <!-- Pagination -->
+                <!-- <div class="pagination">
+                    <a href="#" class="page-link active">1</a>
+                    <a href="/gallery" class="page-link">2</a>
+                    <a href="#" class="page-link">3</a>
+                    <a href="#" class="page-link"><i class="fas fa-chevron-right"></i></a>
+                </div> -->
+            </section>
+
+        </main>
+        
+        <!-- Blog Sidebar -->
+     
+    </div>
+
+    <!-- Footer -->
+   
+
+    <!-- <script>
+        Newsletter form submission
+        document.addEventListener('DOMContentLoaded', function() {
+            const newsletterForm = document.querySelector('.newsletter-form');
+            
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const submitBtn = this.querySelector('.subscribe-btn');
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Subscribing...';
+                
+                Simulate form submission
+                setTimeout(() => {
+                    submitBtn.innerHTML = '<i class="fas fa-check"></i> Subscribed!';
+                    submitBtn.style.background = 'white';
+                    
+                    Reset form after success
+                    setTimeout(() => {
+                        newsletterForm.reset();
+                        submitBtn.innerHTML = 'Subscribe';
+                        submitBtn.style.background = 'var(--gold)';
+                    }, 3000);
+                }, 2000);
+            });
+            
+            Animation for blog posts
+            const blogPosts = document.querySelectorAll('.blog-post, .featured-post');
+            
+            blogPosts.forEach((post, index) => {
+                post.style.opacity = "0";
+                post.style.transform = "translateY(30px)";
+                post.style.transition = `all 0.6s ease ${index * 0.1}s`;
+                
+                setTimeout(() => {
+                    post.style.opacity = "1";
+                    post.style.transform = "translateY(0)";
+                }, 500 + (index * 100));
+            });
+        });
+    </script> -->
+
+
+
+
+<%- include("footer.ejs") %>

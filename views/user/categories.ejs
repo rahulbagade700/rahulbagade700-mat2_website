@@ -1,0 +1,858 @@
+
+
+ <%- include("navbar.ejs") %>
+
+
+    <style>
+        /* Hero Section */
+        .categories-hero {
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+             background: linear-gradient(135deg, rgba(132, 120, 226, 0.8) 0%, rgba(51, 33, 27, 0.8) 100%), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M10,10 Q25,5 40,10 T70,10 Q55,15 40,10 T10,10 Z" fill="none" stroke="%23D4AF37" stroke-width="0.3" opacity="0.5"/></svg>');
+            background-size: 400px, 300px;
+            padding-top: 80px;
+        }
+        
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            padding: 0 20px;
+            z-index: 2;
+        }
+        
+        .hero-content h1 {
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 1rem;
+            font-family: 'Merriweather', serif;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            animation: fadeInDown 1s ease;
+        }
+        
+        .hero-content p {
+            font-size: 1.5rem;
+            color: var(--light-gold);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease;
+        }
+        
+        /* Filter Section */
+        .filter-section {
+            padding: 3rem 2rem;
+            background: white;
+            text-align: center;
+        }
+        
+        .filter-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: var(--light-gold);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--maroon);
+            font-family: 'Merriweather', serif;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--gold), var(--orange));
+            border-radius: 2px;
+        }
+        
+        .filter-options {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .filter-btn {
+            background: white;
+            border: 2px solid var(--gold);
+            color: var(--maroon);
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--maroon);
+            color: white;
+            border-color: var(--maroon);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .search-box {
+            position: relative;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 50px;
+            border: 2px solid var(--gold);
+            font-size: 1rem;
+            outline: none;
+            padding-right: 60px;
+        }
+        
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background: var(--maroon);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .search-btn:hover {
+            background: var(--dark-maroon);
+            transform: scale(1.05);
+        }
+        
+        /* Categories Grid */
+        .categories-grid {
+            padding: 3rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        
+        .card-image {
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .category-card:hover .card-image img {
+            transform: scale(1.1);
+        }
+        
+        .category-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gold);
+            color: var(--maroon);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            z-index: 2;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .card-content {
+            padding: 25px;
+        }
+        
+        .card-content h3 {
+            font-size: 1.8rem;
+            color: var(--maroon);
+            margin-bottom: 15px;
+            font-family: 'Merriweather', serif;
+        }
+        
+        .card-content p {
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        .card-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .feature-tag {
+            background: var(--light-teal);
+            color: var(--teal);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .price {
+            font-size: 1.8rem;
+            color: var(--maroon);
+            font-weight: 700;
+        }
+        
+        .view-btn {
+            background: var(--maroon);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .view-btn:hover {
+            background: var(--dark-maroon);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Popular Designs */
+        .popular-designs {
+            padding: 5rem 2rem;
+            background: linear-gradient(rgba(255, 235, 183, 0.3) 0%, rgba(199, 240, 219, 0.3) 100%);
+        }
+        
+        .designs-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .designs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .design-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .design-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .design-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .design-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .design-card:hover .design-image img {
+            transform: scale(1.1);
+        }
+        
+        .design-info {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .design-info h4 {
+            font-size: 1.2rem;
+            color: var(--maroon);
+            margin-bottom: 10px;
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            padding: 5rem 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .faq-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+        
+        .faq-item {
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+        
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .faq-question h3 {
+            font-size: 1.3rem;
+            color: var(--maroon);
+        }
+        
+        .faq-icon {
+            font-size: 1.5rem;
+            color: var(--gold);
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: #555;
+            line-height: 1.7;
+            padding-top: 15px;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+        
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--maroon) 0%, var(--red) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cta-content h2 {
+            font-size: 2.8rem;
+            color: white;
+            margin-bottom: 20px;
+            font-family: 'Merriweather', serif;
+        }
+        
+        .cta-content p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto 30px;
+            line-height: 1.7;
+        }
+        
+        .cta-btn {
+            background: var(--gold);
+            color: var(--maroon);
+            border: none;
+            padding: 15px 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-btn:hover {
+            background: white;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+        
+        .cta-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 20px;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: rotate(25deg);
+            transition: all 0.6s;
+        }
+        
+        .cta-btn:hover::after {
+            left: 120%;
+        }
+        
+        /* Footer */
+        
+        
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .categories-hero {
+                height: 40vh;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ------------------------ */
+
+        .view-designs-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #444;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.view-designs-btn:hover {
+    background-color: #d44a00;
+    color: #fff;
+    transform: scale(1.05);
+}
+
+/*  */
+
+.design-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.design-image img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+    </style>
+
+    <link rel="stylesheet" href="">
+</head>
+<body>
+    <!-- Header -->
+    <!-- Hero Section -->
+    <section class="categories-hero">
+        <div class="hero-content">
+            <h1>Our Mat Categories</h1>
+            <p>Discover the Perfect Mat for Every Occasion</p>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <!-- <section class="filter-section">
+        <div class="filter-container">
+            <h2 class="section-title">Find Your Perfect Mat</h2>
+            
+            <div class="filter-options">
+                <button class="filter-btn active">All Categories</button>
+                <button class="filter-btn">Wedding Mats</button>
+                <button class="filter-btn">Pooja Mats</button>
+                <button class="filter-btn">Name Mats</button>
+                <button class="filter-btn">Business Mats</button>
+                <button class="filter-btn">Festival Mats</button>
+            </div>
+    
+        </div>
+    </section> -->
+
+    <!-- Categories Grid -->
+    <section class="categories-grid">
+        <h2 class="section-title">Featured Categories</h2>
+        
+        <div class="grid-container">
+            <!-- Category Card 1 -->
+            <div class="category-card">
+                <div class="card-image">
+                    <img src="https://5.imimg.com/data5/SELLER/Default/2024/11/462885188/QR/SQ/MS/189648008/mr-agroman-welcome-flowers-printed-coconut-coir-pvc-tufted-indoor-outdoor-mat-size-45cm-x-75cm-500x500.jpg" alt="Wedding Mat">
+                    <div class="category-badge">Wedding</div>
+                </div>
+                <div class="card-content">
+                    <h3>Bridal Welcome Mats</h3>
+                    <p>Personalized mats with couple names and wedding dates. Perfect for welcoming guests to your special day with elegance.</p>
+                    
+                    <!-- <div class="card-features">
+                        <span class="feature-tag">Custom Names</span>
+                        <span class="feature-tag">Wedding Date</span>
+                        <span class="feature-tag">Premium Jute</span>
+                        <span class="feature-tag">UV Resistant</span>
+                    </div> -->
+                    
+                    <div class="card-footer">
+                        <div class="price">₹1,499</div>
+                        <button class="view-btn">Customize Design</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Category Card 2 -->
+            <div class="category-card">
+                <div class="card-image">
+                    <img src="https://m.media-amazon.com/images/I/91tJNY5KyqL._UF1000,1000_QL80_.jpg" alt="Pooja Mat">
+                    <div class="category-badge">Pooja</div>
+                </div>
+                <div class="card-content">
+                    <h3>Sacred Pooja Mats</h3>
+                    <p>Traditional designs for your prayer space. Features sacred symbols and motifs to enhance your spiritual practice.</p>
+                    
+                    <!-- <div class="card-features">
+                        <span class="feature-tag">Sacred Symbols</span>
+                        <span class="feature-tag">Anti-Slip Base</span>
+                        <span class="feature-tag">Eco-Friendly</span>
+                        <span class="feature-tag">Easy to Clean</span>
+                    </div> -->
+                    
+                    <div class="card-footer">
+                        <div class="price">₹999</div>
+                        <button class="view-btn">Customize Design</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Category Card 3 -->
+            <div class="category-card">
+                <div class="card-image">
+                    <img src="https://i.etsystatic.com/49523173/r/il/c7c80d/6185407722/il_fullxfull.6185407722_1bk3.jpg " alt="Name Mat">
+                    <div class="category-badge">Personalized</div>
+                </div>
+                <div class="card-content">
+                    <h3>Personalized Name Mats</h3>
+                    <p>Make your entrance special with custom name mats. Perfect for homes, offices, or as thoughtful gifts.</p>
+                    
+                    <!-- <div class="card-features">
+                        <span class="feature-tag">Custom Names</span>
+                        <span class="feature-tag">Multiple Fonts</span>
+                        <span class="feature-tag">Outdoor Safe</span>
+                        <span class="feature-tag">3 Sizes</span>
+                    </div> -->
+                    
+                    <div class="card-footer">
+                        <div class="price">₹1,299</div>
+                        <a href="/gallery"><button class="view-btn">Customize Design</button></a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Category Card 4 -->
+            <div class="category-card">
+                <div class="card-image">
+                    <img src="https://static.wixstatic.com/media/724134_fc3b15029e0d456cb84838d60910c9c0~mv2.jpg/v1/fill/w_980,h_424,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/724134_fc3b15029e0d456cb84838d60910c9c0~mv2.jpg" alt="Business Mat">
+                    <div class="category-badge">Business</div>
+                </div>
+                <div class="card-content">
+                    <h3>Corporate Branding Mats</h3>
+                    <p>Promote your business with custom logo mats. Durable and professional solutions for offices and events.</p>
+                    
+                    <!-- <div class="card-features">
+                        <span class="feature-tag">Logo Printing</span>
+                        <span class="feature-tag">High Traffic</span>
+                        <span class="feature-tag">Waterproof</span>
+                        <span class="feature-tag">Bulk Discounts</span>
+                    </div> -->
+                    
+                    <div class="card-footer">
+                        <div class="price">₹1,799</div>
+                        <button class="view-btn">Customize Design</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Category Card 5 -->
+            <div class="category-card">
+                <div class="card-image">
+                    <img src="https://png.pngtree.com/png-vector/20241124/ourlarge/pngtree-beautiful-carpet-graphic-with-detailed-floral-motifs-png-image_14560685.png" alt="Festival Mat">
+                    <div class="category-badge">Festival</div>
+                </div>
+                <div class="card-content">
+                    <h3>Festival Celebration Mats</h3>
+                    <p>Vibrant designs for Diwali, Navratri, and other celebrations. Bring festive joy to your doorstep.</p>
+                    
+                    <!-- <div class="card-features">
+                        <span class="feature-tag">Festive Themes</span>
+                        <span class="feature-tag">Rangoli Patterns</span>
+                        <span class="feature-tag">Quick Delivery</span>
+                        <span class="feature-tag">Seasonal Offers</span>
+                    </div> -->
+                    
+                    <div class="card-footer">
+                        <div class="price">₹1,099</div>
+                        <button class="view-btn">Customize Design</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Category Card 6 -->
+            <div class="category-card">
+                <div class="card-image">
+                    <img src="https://m.media-amazon.com/images/I/81CAzUrAUFL.jpg" alt="Kids Mat">
+                    <div class="category-badge">Kids</div>
+                </div>
+                <div class="card-content">
+                    <h3>Children's Room Mats</h3>
+                    <p>Fun and colorful designs for kids' rooms. Featuring cartoon characters, animals, and educational themes.</p>
+                    
+                    <!-- <div class="card-features">
+                        <span class="feature-tag">Non-Toxic</span>
+                        <span class="feature-tag">Soft Material</span>
+                        <span class="feature-tag">Educational</span>
+                        <span class="feature-tag">Easy to Clean</span>
+                    </div> -->
+                    
+                    <div class="card-footer">
+                        <div class="price">₹899</div>
+                        <button class="view-btn">Customize Design</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Designs ------------------------------------------------------------->
+    <section class="popular-designs">
+        <h2 class="section-title">Popular Designs</h2>
+        
+        <div class="designs-container">
+            <div class="designs-grid">
+                <div class="design-card">
+                    <div class="design-image">
+                        <img src="https://m.media-amazon.com/images/I/81elz8tMuBL._UF894,1000_QL80_.jpg" alt="Design 1">
+                    </div>
+                    <div class="design-info">
+                        <h4>Traditional Rangoli</h4>
+                        <p>Floral & Geometric Patterns</p>
+                    </div>
+                </div>
+                
+                <div class="design-card">
+                    <div class="design-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAdSTz-8owDmyM8ec4b-kyJv61--6qbOM4Sw&s" alt="Design 2">
+                    </div>
+                    <div class="design-info">
+                        <h4>Modern Minimalist</h4>
+                        <p>Clean Lines & Simple Text</p>
+                    </div>
+                </div>
+                
+                <div class="design-card">
+                    <div class="design-image">
+                        <img src="https://yogaste.co/cdn/shop/products/Mandala-yoga-mat-mockup-wm_2048x.jpg?v=1598458001" alt="Design 3">
+                    </div>
+                    <div class="design-info">
+                        <h4>Mandala Art</h4>
+                        <p>Intricate Circular Patterns</p>
+                    </div>
+                </div>
+                
+                <div class="design-card">
+                    <div class="design-image">
+                        <img src="https://i.ebayimg.com/images/g/N58AAOSw9rJf4EXy/s-l400.jpg" alt="Design 4">
+                    </div>
+                    <div class="design-info">
+                        <h4>Nature Inspired</h4>
+                        <p>Floral & Leaf Motifs</p>
+                    </div>
+                </div>
+                
+                <div class="design-card">
+                    <div class="design-image">
+                        <img src="https://junestgeorge.com/cdn/shop/files/244A7262_1.jpg?v=1694027743&width=1080" alt="Design 5">
+                    </div>
+                    <div class="design-info">
+                        <h4>Sacred Symbols</h4>
+                        <p>Om, Swastika & More</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 20px;">
+        <a href="/gallery" class="view-designs-btn">View All Designs</a>
+    </div>
+    </section>
+<!-- ---------------------------------------------------------------------------- -->
+   <section style="padding: 40px; background-color: #f8f8f8;">
+  <h1 style="text-align: center; margin-bottom: 30px; font-size: 32px;">🧶𝐀𝐋𝐋 𝐌𝐀𝐓 𝐓𝐘𝐏𝐄𝐒 & 𝐔𝐒𝐄𝐒🧶</h1>
+
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;">
+    
+    <!-- Mat Card -->
+    <div style="flex: 1 1 250px; max-width: 300px; text-align: center;">
+        <h1 style="color: rgb(136, 11, 11); font-size: 20px;">Puja 𝑴𝒂𝒕</h1>
+      <img src="https://png.pngtree.com/png-vector/20250512/ourlarge/pngtree-elegant-stylized-islamic-prayer-rug-with-intricate-patterns-png-image_16199739.png" alt="Mat Type 1" style="width: 100%; border-radius: 8px; height: 295px;">
+      <video controls style="width: 100%; margin-top: 10px; border-radius: 8px;">
+        <source src="/a-magic-carpet-flying-over-the-desert-with-a-gold-magic-genie-lamp-sitting-on--SBV-347429533-preview.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <div style="flex: 1 1 250px; max-width: 300px; text-align: center;">
+        <h1 style="color: rgb(136, 11, 11); font-size: 20px;">Wedding 𝑴𝒂𝒕</h1>
+      <img src="https://png.pngtree.com/png-vector/20241124/ourlarge/pngtree-beautiful-carpet-graphic-with-detailed-floral-motifs-png-image_14560685.png" alt="Mat Type 2" style="width: 100%; border-radius: 8px;  height: 295px;">
+      <video controls style="width: 100%; margin-top: 10px; border-radius: 8px;">
+        <source src="/white-wedding-arch-with-flowers-decorated-chairs-in-park-ceremony-on-sunny-day-SBV-351810747-preview.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <div style="flex: 1 1 250px; max-width: 300px; text-align: center;">
+      <h1 style="color: rgb(136, 11, 11); font-size: 20px;">𝐎𝐟𝐟𝐢𝐜𝐞 𝑴𝒂𝒕</h1>
+      <img src="https://png.pngtree.com/png-vector/20250106/ourlarge/pngtree-a-black-floor-mat-isolated-on-transparent-background-png-image_15043613.png" style="width: 100%; border-radius: 8px;  height: 295px;">
+      <video controls style="width: 100%; margin-top: 10px; border-radius: 8px;">
+        <source src="/applying-rubber-mat-to-cardboard-with-glue-SBV-352467653-preview.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <div style="flex: 1 1 250px; max-width: 300px; text-align: center;">
+      <h1 style="color: rgb(136, 11, 11); font-size: 20px;">ＧᎩm 𝑴𝒂𝒕</h1>
+      <img src="https://rukminim2.flixcart.com/image/704/844/knrsjgw0/sport-mat/1/y/g/8pc-exercise-mat-gym-mat-interlocking-foam-mats-eva-foam-floor-original-imag2dgyhxzt9zg6.jpeg?q=90&crop=false" alt="Mat Type 4" style="width: 100%; border-radius: 8px;  height: 295px;">
+      <video controls style="width: 100%; margin-top: 10px; border-radius: 8px;">
+        <source src="/close-up-of-white-and-green-sneakers-stepping-on-interlocking-rubber-gym-mats--SBV-352112105-preview.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <div style="flex: 1 1 250px; max-width: 300px; text-align: center;">
+      <h1 style="color: rgb(136, 11, 11); font-size: 20px;">𝒀𝒐𝒈𝒂 𝑴𝒂𝒕</h1>
+      <img src="https://png.pngtree.com/png-vector/20250401/ourlarge/pngtree-a-rolled-up-pink-yoga-mat-with-textured-surface-partially-unrolled-png-image_15919971.png" alt="Mat Type 5" style="width: 100%; border-radius: 8px;  height: 295px;">
+      <video controls style="width: 100%; margin-top: 10px; border-radius: 8px;">
+        <source src="/starting-training-young-woman-preparing-for-exercise-SBV-319760393-preview.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+    <!-- FAQ Section -->
+    
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to Create Your Custom Mat?</h2>
+            <p>Design your perfect mat in minutes with our easy-to-use customization tool. Express your style for any occasion!</p>
+            <a href="/gallery"><button class="cta-btn">Start Designing Now</button></a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+   <%- include("footer.ejs") %>

@@ -1,0 +1,236 @@
+
+
+ 
+ <style>
+     footer {
+            background: #003049;
+            color: white;
+            padding: 4rem 2rem 2rem;
+            position: relative;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: var(--gold);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--orange);
+        }
+        
+        .footer-column p, .footer-column a {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            /* color: var(--gold); */
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 40%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            /* margin-left: 30px; */
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            /* background: var(--gold); */
+            color: var(--maroon);
+            transform: translateY(-5px);
+        }
+        
+        .map-placeholder {
+            width: 100%;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            padding-top: 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+     .floating-diya img {
+    position: absolute;
+    margin-top: -180px;
+    height: 100px;
+    right: 30px;
+    font-size: 2.5rem;
+    color: var(--gold);
+    animation: float 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.8));
+}
+
+/* Add this keyframes animation */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+ </style>
+ 
+ 
+ <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>MatCraft</h3>
+                <p>Creating beautiful, custom printed mats for all occasions since 2015. We blend traditional craftsmanship with modern printing technology.</p>
+                <div class="social-icons">
+                    <a href="#" style="color: blue;"><i class="fab fa-facebook-f"></i></a>
+                    <br>
+                    <a href="#" style="color: rgb(251, 102, 142);"><i class="fab fa-instagram"></i></a>
+                    <br>
+                    <a href="#" style="color: red;"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href="/">Home</a>
+                <a href="/about">About Us</a>
+                <a href="/categories">Our Categories</a>
+                <a href="/blog">Blog Page</a>
+                <a href="/gallery">Mat-Gallery</a>
+                <a href="/contact">Contact</a>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <p><i class="fa-solid fa-location-dot" style="color: red;"></i> 123 Design Street, Ahilyanagar, India</p>
+                <p><i class="fa-solid fa-phone" style="color: blue;"></i> +91 98765 43210</p>
+                <p><i class="fa-solid fa-envelope" style="color: burlywood;"></i> info@matcraft.com</p>
+                <p><i class="fa-solid fa-clock"></i> Mon-Sat: 9AM - 6PM</p>
+            </div>
+            
+            <div class="footer-column">
+  <h3>Our Location</h3>
+  <div class="map-placeholder">
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3773.451991831058!2d74.73824857469774!3d19.0948282521987!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc5db0fc472d5b9%3A0x9bfae83f5c88211c!2sAhmednagar%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1722018350279!5m2!1sen!2sin" 
+      width="100%" 
+      height="250" 
+      style="border:0; border-radius:8px;" 
+      allowfullscreen="" 
+      loading="lazy" 
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 MatCraft. All Rights Reserved. | Designed with ❤️ for Beautiful Moments</p>
+        </div>
+        
+        <div class="floating-diya">
+            <img src="ganesh.png" alt="">
+        </div>
+    </footer>
+
+    <script>
+        // Feature card animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const featureCards = document.querySelectorAll('.feature-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            featureCards.forEach(card => {
+                observer.observe(card);
+            });
+            
+            // Testimonial slider
+            const slides = document.querySelectorAll('.testimonial-slide');
+            const dots = document.querySelectorAll('.nav-dot');
+            let currentSlide = 0;
+            
+            function showSlide(n) {
+                slides.forEach(slide => slide.classList.remove('active'));
+                dots.forEach(dot => dot.classList.remove('active'));
+                
+                currentSlide = (n + slides.length) % slides.length;
+                
+                slides[currentSlide].classList.add('active');
+                dots[currentSlide].classList.add('active');
+            }
+            
+            function nextSlide() {
+                showSlide(currentSlide + 1);
+            }
+            
+            // Auto slide every 5 seconds
+            setInterval(nextSlide, 5000);
+            
+            // Dot click events
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    showSlide(index);
+                });
+            });
+            
+            // Button pulse animation
+            const heroBtn = document.querySelector('.hero-btn');
+            setInterval(() => {
+                heroBtn.style.animation = 'pulse 1.5s';
+                setTimeout(() => {
+                    heroBtn.style.animation = '';
+                }, 1500);
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel - MatCraft</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --maroon:  #2c3e50;
+      --orange: #a0acac;
+      --teal: #2E8B57;
+      --gold: #D4AF37;
+      --red: #c29094;
+      --light-gold: #FFEBB7;
+      --light-orange: #a3aeba;
+      --light-teal: #C7F0DB;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: var(--light-teal);
+      color: #333;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 230px;
+      background: var(--maroon);
+      padding-top: 1rem;
+      box-shadow: 4px 0 10px rgba(0,0,0,0.2);
+      transition: 0.3s;
+    }
+
+    .sidebar h2 {
+      color: white;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar ul li {
+      padding: 15px 20px;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .sidebar ul li:hover {
+      background: var(--orange);
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      left: 100%;
+      top: 0;
+      background: var(--red);
+      min-width: 180px;
+      box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+      border-radius: 8px;
+      z-index: 1;
+    }
+
+    .dropdown-content li {
+      padding: 12px 16px;
+      font-size: 0.9rem;
+    }
+
+    .dropdown-content li:hover {
+      background: var(--orange);
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .dropdown-arrow {
+      float: right;
+      transition: transform 0.3s;
+    }
+
+    .dropdown:hover .dropdown-arrow {
+      transform: rotate(90deg);
+    }
+
+    .main {
+      margin-left: 230px;
+      padding: 2rem;
+    }
+
+    .dashboard-header {
+      background: linear-gradient(135deg, var(--maroon), var(--red));
+      padding: 1rem 2rem;
+      border-radius: 10px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      animation: slideIn 0.7s ease-out;
+    }
+
+    .dashboard-header h1 {
+      font-size: 2rem;
+    }
+
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: var(--light-orange);
+      padding: 1.5rem;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+      animation: fadeUp 0.8s ease-out;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card h3 {
+      color: var(--maroon);
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: #444;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateY(-30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="sidebar">
+    <h2>🧵 MatCraft</h2>
+    <ul>
+      <li>Dashboard</li>
+      <li>Home Page</li>
+      <li>About Page</li>
+      <!-- ------------------ -->
+      <li class="dropdown">
+        Our Categories
+        <span class="dropdown-arrow">▶</span>
+        <ul class="dropdown-content">
+          <li>Fabrics</li>
+          <li>Threads</li>
+          <li>Patterns</li>
+        </ul>
+      </li>
+      <!-- -------------- ------->
+      <li class="dropdown">
+        Gallery
+        <span class="dropdown-arrow">▶</span>
+        <ul class="dropdown-content">
+          <li>Image Gallery</li>
+          <li>Video Gallery</li>
+        </ul>
+      </li>
+      <!-- --------------------->
+      <li>Contact</li>
+      <li>Logout</li>
+    </ul>
+  </div>
+
+  <div class="main">
+    <div class="dashboard-header">
+      <h1>Admin Dashboard</h1>
+      <div><i class="fas fa-user-circle"></i> Admin</div>
+    </div>
+
+    <div class="card-container">
+      <div class="card">
+        <h3>Total Orders</h3>
+        <p>125+</p>
+      </div>
+      <div class="card">
+        <h3>Active Products</h3>
+        <p>56</p>
+      </div>
+      <div class="card">
+        <h3>Gallery Items</h3>
+        <p>90+</p>
+      </div>
+      <div class="card">
+        <h3>Appointments</h3>
+        <p>32</p>
+      </div>
+    </div>
+  </div>
+
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9661941f043e0abd',t:'MTc1MzY3NjM3MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

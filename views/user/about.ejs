@@ -1,0 +1,1052 @@
+<%- include("navbar.ejs") %>
+
+    <style>
+        /* Hero Section */
+        .about-hero {
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            /* background-image: url('https://mats-inc.com/media/wysiwyg/about-us.png'); */
+
+            background: linear-gradient(135deg, rgba(132, 120, 226, 0.8) 0%, rgba(51, 33, 27, 0.8) 100%),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M10,10 Q25,5 40,10 T70,10 Q55,15 40,10 T10,10 Z" fill="none" stroke="%23D4AF37" stroke-width="0.3" opacity="0.5"/></svg>');
+            background-size: 400px, 300px;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            padding: 0 20px;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 1rem;
+            font-family: 'Merriweather', serif;
+            text-shadow: 0 2px 10px rgba(107, 99, 99, 0.2);
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.8rem;
+            color: var(--light-gold);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease;
+        }
+
+        /* About Content */
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--maroon);
+            font-family: 'Merriweather', serif;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--gold), var(--orange));
+            border-radius: 2px;
+        }
+
+        /* Founder Section */
+        .founder-section {
+            display: flex;
+            width: 100%;
+            align-items: center;
+            gap: 50px;
+            margin-bottom: 6rem;
+        }
+
+        .founder-image {
+            flex: 1;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            max-width: 420px;
+        }
+
+        .founder-image img {
+            width: 100%;
+            height: 650px;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .founder-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .founder-image::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            /* border: 3px solid var(--gold); */
+            border-radius: 15px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .founder-info {
+            flex: 1;
+        }
+
+       
+        .founder-info h3 {
+            font-size: 2rem;
+            color: var(--maroon);
+            margin-bottom: 20px;
+            font-family: 'Merriweather', serif;
+        }
+
+        .founder-info p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .signature {
+            font-family: 'Dancing Script';
+            font-size: 2.5rem;
+            color: var(--maroon);
+            margin-top: 20px;
+        }
+
+        /* Journey Section */
+        .journey-section {
+            background: linear-gradient(rgba(255, 235, 183, 0.2) 0%, rgba(199, 240, 219, 0.2) 100%);
+            padding: 5rem 2rem;
+            border-radius: 30px;
+            margin-bottom: 6rem;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--gold);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            justify-content: flex-start;
+            padding-right: 50%;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-end;
+            padding-left: 50%;
+        }
+
+        .timeline-content {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            width: 90%;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-10px);
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            width: 20px;
+            height: 20px;
+            background: var(--gold);
+            border: 4px solid white;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -60px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -60px;
+        }
+
+        .timeline-year {
+            font-size: 1.8rem;
+            color: var(--maroon);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .timeline-title {
+            font-size: 1.4rem;
+            color: var(--teal);
+            margin-bottom: 15px;
+        }
+
+        /* Craftsmanship Section */
+        .craft-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 6rem;
+        }
+
+        .craft-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .craft-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .craft-image {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .craft-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .craft-card:hover .craft-image img {
+            transform: scale(1.1);
+        }
+
+        .craft-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .craft-icon {
+            font-size: 3rem;
+            color: var(--orange);
+            margin-bottom: 15px;
+        }
+
+        .craft-info h3 {
+            font-size: 1.6rem;
+            color: var(--maroon);
+            margin-bottom: 15px;
+        }
+
+        .craft-info p {
+            font-size: 1rem;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        /* Team Section */
+        .team-section {
+            margin-bottom: 6rem;
+        }
+
+        .team-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .team-member {
+            width: 250px;
+            text-align: center;
+            position: relative;
+        }
+
+        .member-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 25px;
+            border: 5px solid var(--light-gold);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .member-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .team-member:hover .member-image img {
+            transform: scale(1.1);
+        }
+
+        .member-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, transparent 60%, rgba(212, 175, 55, 0.3) 100%);
+            z-index: 1;
+        }
+
+        .team-member h3 {
+            font-size: 1.5rem;
+            color: var(--maroon);
+            margin-bottom: 10px;
+        }
+
+        .team-member p {
+            color: var(--teal);
+            font-weight: 500;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--light-gold);
+            color: var(--maroon);
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--maroon);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        /* Values Section */
+        .values-section {
+            background: linear-gradient(135deg, var(--maroon) 0%, var(--dark-maroon) 100%);
+            padding: 5rem 2rem;
+            border-radius: 30px;
+            margin-bottom: 6rem;
+            width: 100%;
+        }
+
+        .values-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .value-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .value-icon {
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .value-card h3 {
+            font-size: 1.5rem;
+            color: var(--maroon);
+            margin-bottom: 15px;
+        }
+
+        .value-card p {
+            font-size: 1rem;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        /* CTA Section */
+        .about-cta {
+            text-align: center;
+            padding: 0 2rem 6rem;
+        }
+
+        .cta-content {
+            background: linear-gradient(135deg, var(--orange) 0%, var(--gold) 100%);
+            border-radius: 25px;
+            padding: 60px 40px;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 20px 50px rgba(255, 107, 53, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-content::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M20,20 Q40,5 60,20 T100,20 Q80,35 60,20 T20,20 Z" fill="none" stroke="white" stroke-width="1" opacity="0.2"/></svg>');
+            background-size: 150px;
+            opacity: 0.2;
+            transform: rotate(15deg);
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 20px;
+            position: relative;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto 30px;
+            line-height: 1.7;
+            position: relative;
+        }
+
+        .cta-btn {
+            background: white;
+            color: var(--maroon);
+            border: none;
+            padding: 15px 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-btn:hover {
+            background: var(--light-gold);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer */
+
+
+        /* Animations */
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .founder-section {
+                flex-direction: column;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                padding: 0 0 0 80px;
+                justify-content: flex-start;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content::before,
+            .timeline-item:nth-child(even) .timeline-content::before {
+                left: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .about-hero {
+                height: 50vh;
+            }
+
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-content p {
+                font-size: 1.4rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* ------------------------------------------------------------------------------ */
+
+        .categories {
+            /* padding: 6rem 2rem; */
+            width: 100%;
+            background-color: white;
+            border-radius: 10px;
+            /* position: relative; */
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--maroon);
+            font-family: 'Merriweather', serif;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--gold), var(--orange));
+            border-radius: 2px;
+        }
+
+        .category-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .category-card {
+            width: 100%;
+            border-radius: 15px;
+            height: 320px;
+            background-color: rgb(190, 32, 39);
+            perspective: 1000px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .category-card:hover .card-inner {
+            transform: rotateY(180deg);
+
+        }
+
+        .card-front,
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-front {
+            background: linear-gradient(45deg, var(--teal), var(--light-teal));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .category-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .card-front h3 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .card-back {
+            background: white;
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card-back h3 {
+            color: var(--maroon);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .card-back p {
+            color: #555;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+
+
+        /* ---------------------------------------------------------------------------------- */
+
+
+
+
+        :root {
+            /* --maroon: #8a0909; */
+            --orange: #FF6B35;
+            --light-orange: #FFD8BE;
+            --teal: #2E8B57;
+            --light-teal: #C7F0DB;
+            --red: #c29094;
+            --gold: #D4AF37;
+        }
+/* 
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #fff8f0;
+        } */
+
+        .categories {
+            padding: 40px 20px;
+            width: 100%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--maroon);
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+        /* ------------------------------------------- */
+
+
+         .category-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 15px;
+  }
+
+  .category-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+    background: #fff;
+  }
+
+  .category-row.row-reverse {
+    flex-direction: row-reverse;
+  }
+
+  .category-image img {
+    width: 280px;
+    height: auto;
+    border-radius: 10px;
+  }
+
+  .category-info {
+    flex: 1;
+  }
+
+  .category-info h3 {
+    color: rgb(13, 13, 147);
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+  }
+
+  .category-info h4 {
+    font-style: italic;
+    font-size: 1.1rem;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 768px) {
+    .category-row,
+    .category-row.row-reverse {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .category-image img {
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .category-info h3 {
+      font-size: 1.25rem;
+    }
+
+    .category-info h4 {
+      font-size: 1rem;
+      padding: 0 5px;
+    }
+  }
+        
+    </style>
+    
+        <!-- Header -->
+
+        <!-- Hero Section -->
+        <section class="about-hero">
+            <div class="hero-content">
+                <h1>About Us</h1>
+                <p>Crafting Memories Since 2025</p>
+            </div>
+        </section>
+
+        <!-- About Content -->
+        <div class="about-content">
+            <!-- Founder's Message -->
+            <section class="founder-section">
+                <div class="custom-brush-frame">
+                    <img class="main-photo" style="border-radius: 50%;" src="man2.png" alt="Profile Photo">
+                </div>
+                <div class="founder-info">
+                    <h3>Message From Our Founder</h3>
+                    <p style="font-size: 20px;">Welcome to MatCraft! I'm Priya Sharma, and I started this journey with a simple vision: to bring
+                        the beauty of Indian traditions into modern homes through beautifully crafted mats. As a textile
+                        designer with a passion for our cultural heritage, I noticed a gap in the market for
+                        high-quality, customizable mats that blend traditional motifs with contemporary aesthetics.
+                        Our mission is to create products that not only serve a functional purpose but also tell a
+                        story. Each mat is thoughtfully designed to celebrate special moments - from weddings and
+                        festivals to everyday spiritual practices.
+                        At MatCraft, we believe in preserving traditional craftsmanship while embracing innovation. Our
+                        artisans combine age-old techniques with modern printing technology to create pieces that are
+                        both authentic and durable.</p>
+                    <div class="signature">Ankit Kumar</div>
+                </div>
+            </section>
+
+            <!-- Our Journey -->
+            <section class="categories" style="background-color: rgb(136, 136, 239);">
+                <h2 class="section-title">Our-Mat</h2>
+
+            <div class="category-container">
+
+  <!-- 1st Category -->
+  <div class="category-row row-normal">
+    <div class="category-image">
+      <img src="https://i.etsystatic.com/22875668/r/il/69ff5b/4574100218/il_570xN.4574100218_ggrk.jpg" alt="Custom Name Mats">
+    </div>
+    <div class="category-info">
+      <h3>Custom Name Mats</h3>
+      <p style="font-size: 20px;">Housewarming Gift / Family Name Doormat / Personalized Doormat / Closing Gift / Custom Family Welcome Mat / Wedding Gift / Personalized Gift.</p>
+    </div>
+  </div>
+
+  <!-- 2nd Category -->
+  <div class="category-row row-reverse">
+    <div class="category-image">
+      <img src="https://png.pngtree.com/png-vector/20240608/ourlarge/pngtree-training-mat-yoga-mat-set-png-image_12655747.png" alt="Wedding Mats">
+    </div>
+    <div class="category-info">
+      <h3>Wedding Mats</h3>
+      <p style="font-size: 20px;">Stylish and modish wedding mats – these add elegance and meaning to your special day. Perfect gift idea with quality and charm that lasts.</p>
+    </div>
+  </div>
+
+  <!-- 3rd Category -->
+  <div class="category-row row-normal">
+    <div class="category-image">
+      <img src="https://png.pngtree.com/thumb_back/fh260/background/20250717/pngtree-yoga-mat-with-a-flower-design-image_17515719.png" alt="Puja Mats">
+    </div>
+    <div class="category-info">
+      <a href="/gallery"><h3>Puja Mats</h3></a>
+      <p style="font-size: 20px;">Durable plastic Chatai mat with handmade embroidery, available in various sizes and colors. Perfect for puja setups and traditional decor.</p>
+    </div>
+  </div>
+
+  <!-- 4th Category -->
+  <div class="category-row row-reverse">
+    <div class="category-image">
+      <img src="https://png.pngtree.com/png-vector/20240204/ourmid/pngtree-yoga-mat-symbol-png-image_11612811.png" alt="Business Mats">
+    </div>
+    <div class="category-info">
+      <h3>Business Mats</h3>
+      <p style="font-size: 20px;">Rubber-based mats with printed logos, perfect for branding. Strong grip and full-image surface make them ideal for shops and businesses.</p>
+    </div>
+  </div>
+
+</div>
+
+            </section>
+
+            <!--CSS Styling -->
+
+            <br>
+            <br>
+            <br>
+
+
+            <!-- Craftsmanship Section -->
+            <section>
+                <h5 class="section-title">Our Craftsmanship</h5>
+                <div class="craft-section">
+                    <div class="craft-card">
+                        <div class="craft-image">
+                            <img src="https://img.kwcdn.com/product/fancy/772e6163-3c2c-48e7-bc09-eb5b982f64c3.jpg?imageMogr2/auto-orient%7CimageView2/2/w/800/q/70/format/webp"
+                                alt="Design Process">
+                        </div>
+                        <div class="craft-info">
+                            <i class="fa-solid fa-pencil-alt craft-icon"></i>
+                            <h3>Design Creation</h3>
+                            <p>Our designers blend traditional motifs with modern aesthetics, creating unique patterns
+                                that tell a story.</p>
+                        </div>
+                    </div>
+
+                    <div class="craft-card">
+                        <div class="craft-image">
+                            <img src="https://m.media-amazon.com/images/I/71djWzmgYdL._AC_UF894,1000_QL80_.jpg"
+                                alt="Material Selection">
+                        </div>
+                        <div class="craft-info">
+                            <i class="fa-solid fa-leaf craft-icon"></i>
+                            <h3>Material Selection</h3>
+                            <p>We use only premium natural fibers - jute, cotton, and bamboo - ensuring durability and
+                                eco-friendliness.</p>
+                        </div>
+                    </div>
+
+                    <div class="craft-card">
+                        <div class="craft-image">
+                            <img src="https://www.madebybarb.com/wp-content/uploads/2019/10/My-Eco-Printing-Tips-Tricks-madebybarb-21h.jpg"
+                                alt="Printing Process">
+                        </div>
+                        <div class="craft-info">
+                            <i class="fa-solid fa-print craft-icon"></i>
+                            <h3>Eco-Printing</h3>
+                            <p>Using water-based inks and digital printing technology, we create vibrant designs that
+                                last for years.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Team Section -->
+            <section class="team-section">
+                <h2 class="section-title">Meet Our Team</h2>
+                <div class="team-container">
+                    <div class="team-member">
+                        <div class="member-image">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2"
+                                alt="Design Director">
+                        </div>
+                        <h3>Raj Mehta</h3>
+                        <p>Design Director</p>
+                        <div class="social-links">
+                            <!-- <a href="#"><i class="fab fa-linkedin-in"></i></a> -->
+                            <!-- <a href="#"><i class="fab fa-instagram"></i></a> -->
+                        </div>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="member-image">
+                            <img src="https://img.freepik.com/free-photo/medium-shot-woman-posing-indoors_23-2149915935.jpg"
+                                alt="Production Head">
+                        </div>
+                        <h3>Ananya Patel</h3>
+                        <p>Production Head</p>
+                        <div class="social-links">
+                            <!-- <a href="#"><i class="fab fa-linkedin-in"></i></a> -->
+                            <!-- <a href="#"><i class="fab fa-instagram"></i></a> -->
+                        </div>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="member-image">
+                            <img src="https://t4.ftcdn.net/jpg/03/28/10/95/360_F_328109552_5NQVZ3urtgWr0JNRPKepO8lpOqDVXFvT.jpg"
+                                alt="Customer Relations">
+                        </div>
+                        <h3>Kavita Singh</h3>
+                        <p>Customer Relations</p>
+                        <div class="social-links">
+                            <!-- <a href="#"><i class="fab fa-linkedin-in"></i></a> -->
+                            <!-- <a href="#"><i class="fab fa-instagram"></i></a> -->
+                        </div>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="member-image">
+                            <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5"
+                                alt="Master Artisan">
+                        </div>
+                        <h3>Vikram Desai</h3>
+                        <p>Master Artisan</p>
+                        <div class="social-links">
+                            <!-- <a href="#"><i class="fab fa-linkedin-in"></i></a> -->
+                            <!-- <a href="#"><i class="fab fa-instagram"></i></a> -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ------------------------------------------------------------------------------------------- -->
+
+            <!-- Values Section -->
+            <section class="values-section">
+                <h2 class="section-title" style="color: rgb(13, 13, 147);">Our Core Values</h2>
+                <div class="values-container">
+                    <div class="value-card">
+                        <i class="fa-solid fa-star value-icon"></i>
+                        <h3>Quality Craftsmanship</h3>
+                        <p>Each mat undergoes 12 quality checks to ensure perfection. We never compromise on materials
+                            or workmanship.</p>
+                    </div>
+
+                    <div class="value-card">
+                        <i class="fa-solid fa-lightbulb value-icon"></i>
+                        <h3>Creative Innovation</h3>
+                        <p>We continuously explore new designs and techniques to keep our collections fresh and
+                            inspiring.</p>
+                    </div>
+
+                    <div class="value-card">
+                        <i class="fa-solid fa-heart value-icon"></i>
+                        <h3>Customer Delight</h3>
+                        <p>Your satisfaction is our priority. We go the extra mile to ensure you love your MatCraft
+                            experience.</p>
+                    </div>
+
+
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="about-cta">
+                <div class="cta-content">
+                    <h2>Ready to Create Your Custom Mat?</h2>
+                    <p>Design your perfect mat in minutes with our easy-to-use customization tool. Express your style
+                        for any occasion!</p>
+                    <a href="/gallery"><button class="cta-btn">Start Designing Now</button></a>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <%- include("footer.ejs") %>

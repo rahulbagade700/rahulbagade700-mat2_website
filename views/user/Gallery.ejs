@@ -1,0 +1,1138 @@
+    
+    <%- include("navbar.ejs") %>
+    <style>
+        
+        /* Hero Section */
+        .gallery-hero {
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(132, 120, 226, 0.8) 0%, rgba(51, 33, 27, 0.8) 100%), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M10,10 Q25,5 40,10 T70,10 Q55,15 40,10 T10,10 Z" fill="none" stroke="%23D4AF37" stroke-width="0.3" opacity="0.5"/></svg>');
+            background-size: 400px, 300px;
+            padding-top: 80px;
+        }
+        
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            padding: 0 20px;
+            z-index: 2;
+        }
+        
+        .hero-content h1 {
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 1rem;
+            font-family: 'Merriweather', serif;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            animation: fadeInDown 1s ease;
+        }
+        
+        .hero-content p {
+            font-size: 1.5rem;
+            color: var(--light-gold);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease;
+        }
+        
+        /* Gallery Controls */
+        .gallery-controls {
+            padding: 3rem 2rem 1rem;
+            background: white;
+            text-align: center;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--maroon);
+            font-family: 'Merriweather', serif;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--gold), var(--orange));
+            border-radius: 2px;
+        }
+        
+        .filter-options {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .filter-btn {
+            background: white;
+            border: 2px solid var(--gold);
+            color: var(--maroon);
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--maroon);
+            color: white;
+            border-color: var(--maroon);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .search-box {
+            position: relative;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 50px;
+            border: 2px solid var(--gold);
+            font-size: 1rem;
+            outline: none;
+            padding-right: 60px;
+        }
+        
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background: var(--maroon);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .search-btn:hover {
+            background: var(--dark-maroon);
+            transform: scale(1.05);
+        }
+        
+        /* Gallery Grid */
+        .gallery-grid {
+            padding: 3rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .gallery-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        
+        .item-image {
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover .item-image img {
+            transform: scale(1.1);
+        }
+        
+        .item-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(139, 0, 0, 0.7), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-item:hover .item-overlay {
+            opacity: 1;
+        }
+        
+        .item-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .item-tag {
+            background: var(--gold);
+            color: var(--maroon);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .item-title {
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 10px;
+            font-family: 'Merriweather', serif;
+        }
+        
+        .item-content {
+            padding: 20px;
+        }
+        
+        .item-content h3 {
+            font-size: 1.4rem;
+            color: var(--maroon);
+            margin-bottom: 10px;
+            font-family: 'Merriweather', serif;
+        }
+        
+        .item-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #777;
+            font-size: 0.9rem;
+            margin-top: 15px;
+        }
+        
+        .likes {
+            color: var(--red);
+        }
+        
+        /* Gallery Modal */
+        .gallery-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            width: 90%;
+            max-width: 1000px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            transform: scale(0.8);
+            transition: transform 0.4s ease;
+        }
+        
+        .gallery-modal.active .modal-content {
+            transform: scale(1);
+        }
+        
+        .modal-image {
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+        }
+        
+        .modal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .modal-info {
+            padding: 30px;
+            background: white;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h2 {
+            font-size: 2rem;
+            color: var(--maroon);
+            font-family: 'Merriweather', serif;
+        }
+        
+        .modal-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .modal-tag {
+            background: var(--light-gold);
+            color: var(--maroon);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .modal-description {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        
+        .modal-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--light-teal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--teal);
+            font-size: 1.2rem;
+        }
+        
+        .feature-text {
+            font-size: 0.95rem;
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .customize-btn {
+            background: var(--maroon);
+            color: white;
+            border: 2px solid var(--maroon);
+        }
+        
+        .customize-btn:hover {
+            background: var(--dark-maroon);
+            transform: translateY(-3px);
+        }
+        
+        .close-btn {
+            background: transparent;
+            color: var(--maroon);
+            border: 2px solid var(--maroon);
+        }
+        
+        .close-btn:hover {
+            background: var(--light-gold);
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 3;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-close:hover {
+            transform: rotate(90deg);
+            background: var(--maroon);
+            color: white;
+        }
+        
+        /* Footer */
+       
+        
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.3rem;
+            }
+            
+            .modal-features {
+                grid-template-columns: 1fr;
+            }
+        }
+      
+        
+
+        /* --------------------- */
+
+        .zoom-modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  padding-top: 50px;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.85);
+}
+
+.zoomed-img {
+  display: block;
+  margin: auto;
+  max-width: 80%;
+  max-height: 80%;
+  box-shadow: 0 0 25px #fff;
+  border-radius: 10px;
+}
+
+.zoom-close {
+  position: absolute;
+  top: 20px;
+  right: 35px;
+  color: #fff;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.zoom-close:hover {
+  color: #ff6666;
+}
+/* ------------------------------ */
+
+   .cta-section {
+            padding: 5rem 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--maroon) 0%, var(--red) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cta-content h2 {
+            font-size: 2.8rem;
+            color: white;
+            margin-bottom: 20px;
+            font-family: 'Merriweather', serif;
+        }
+        
+        .cta-content p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto 30px;
+            line-height: 1.7;
+        }
+        
+        .cta-btn {
+            background: var(--gold);
+            color: var(--maroon);
+            border: none;
+            padding: 15px 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-btn:hover {
+            background: white;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+        
+        .cta-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 20px;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: rotate(25deg);
+            transition: all 0.6s;
+        }
+        
+        .cta-btn:hover::after {
+            left: 120%;
+        }
+</style>
+
+    <link rel="stylesheet" href="">
+</head>
+<body>
+    <!-- Header -->
+
+    <!-- Hero Section -->
+    <section class="gallery-hero">
+        <div class="hero-content">
+            <h1>Mat Design Gallery</h1>
+            <p>Explore Our Collection of Beautiful Custom Mats</p>
+        </div>
+    </section>
+
+    <!-- Gallery Controls -->
+ <!-- Gallery Controls -->
+<section class="gallery-controls">
+  <h2 class="section-title">Inspiration Gallery</h2>
+  <div class="filter-options">
+    <button class="filter-btn active" data-category="all">All Designs</button>
+    <button class="filter-btn" data-category="wedding">Wedding</button>
+    <button class="filter-btn" data-category="puja">Puja</button>
+    <button class="filter-btn" data-category="personalized">Personalized</button>
+    <button class="filter-btn" data-category="business">Business</button>
+    <button class="filter-btn" data-category="festival">Festival</button>
+  </div>
+</section>
+
+
+    <!-- Gallery Grid -->
+    <section class="gallery-grid">
+        <div class="grid-container">
+            <!-- Gallery Item 1 -->
+          <div class="gallery-item" data-category="wedding">
+  <div class="item-image">
+    <img class="zoom-target" src="https://www.sparklesandshoes.com/wp-content/uploads/2021/05/Funny-Doormat-Welcome-to-Our-Circus-Door-Mat-Housewarming-Gift-New-Home-Gift-Personalized-Doormat-Coir-Mat-Outdoor-Doormat-Cute-Doormat-.jpg" alt="Bridal Welcome Mat">
+    
+    <div class="item-overlay">
+      <div class="item-tags">
+        <span class="item-tag zoom-btn">Zoom in</span>
+      </div>
+      <h3 class="item-title">Bridal Welcome Mat</h3>
+    </div>
+  </div>
+  
+  <div class="item-content">
+    <h3>Bridal Welcome Mat</h3>
+    <p>Elegant design with couple names and wedding date</p>
+  </div>
+</div>
+<div id="zoomModal" class="zoom-modal">
+  <span class="zoom-close">&times;</span>
+  <img class="zoomed-img" id="zoomedImg" src="" alt="Zoomed Image">
+</div>
+
+<!-- --------------------------------------------------------------------------------- -->
+           <div class="gallery-item" data-category="wedding">
+  <div class="item-image">
+    <img class="zoom-target" src="https://png.pngtree.com/png-vector/20250320/ourlarge/pngtree-premium-red-runner-carpet-for-special-occasions-png-image_15794205.png" alt="Bridal Welcome Mat">
+    
+    <div class="item-overlay">
+      <div class="item-tags">
+        <span class="item-tag zoom-btn">Zoom in</span>
+      </div>
+      <h3 class="item-title">Wedding Mat</h3>
+    </div>
+  </div>
+  
+  <div class="item-content">
+    <h3>Wedding Mat</h3>
+    <p>Elegant design with couple names and wedding date</p>
+  </div>
+</div>
+<div id="zoomModal" class="zoom-modal">
+  <span class="zoom-close">&times;</span>
+  <img class="zoomed-img" id="zoomedImg" src="" alt="Zoomed Image">
+</div>
+<!-- ----------------------------------------------------------------------------------------- -->
+
+            
+            <!-- Gallery Item 2 -->
+            <div class="gallery-item" data-category="puja">
+                <div class="item-image">
+                    <img class="zoom-target" src="https://images.meesho.com/images/products/91007621/0febv_512.webp" alt="Sacred Pooja Mat">
+                    <div class="item-overlay">
+                        <div class="item-tags">
+                            <span class="item-tag zoom-btn">Zoom in</span>
+                            <!-- <span class="item-tag">Traditional</span> -->
+                        </div>
+                        <h3 class="item-title">Sacred Puja Mat</h3>
+                    </div>
+                </div>
+                
+                <div class="item-content">
+                    <h3>Sacred Puja Mat</h3>
+                    <p>Traditional design with sacred symbols for prayer</p>
+                    <div class="item-meta">
+                        <!-- <span class="likes"><i class="fas fa-heart"></i> 95</span> -->
+                        <!-- <span>Design #P-045</span> -->
+                    </div>
+                </div>
+                <div id="zoomModal" class="zoom-modal">
+  <span class="zoom-close">&times;</span>
+  <img class="zoomed-img" id="zoomedImg" src="" alt="Zoomed Image">
+</div>
+</div>
+<!-- ------------------------------------------------------------------------------------ -->
+            
+ <!-- ------------------------------------------------------------------------------------------ -->
+            <!-- Gallery Item 3 -->
+            <div class="gallery-item" data-category="personalized">
+                <div class="item-image">
+                    <img class="zoom-target" src="https://i.ebayimg.com/images/g/IcEAAOSwxvlhliXo/s-l1200.jpg" alt="Family Name Mat">
+                    <div class="item-overlay">
+                        <div class="item-tags">
+                            <span class="item-tag zoom-btn">Zoom in</span>
+                            <!-- <span class="item-tag">Modern</span> -->
+                        </div>
+                        <h3 class="item-title">Family Name Mat</h3>
+                    </div>
+                </div>
+                <div class="item-content">
+                    <h3>Family Name Mat</h3>
+                    <p>Modern design with family name for home entrance</p>
+                    <div class="item-meta">
+                        <!-- <span class="likes"><i class="fas fa-heart"></i> 142</span> -->
+                        <!-- <span>Design #F-201</span> -->
+                    </div>
+                </div>
+                          <div id="zoomModal" class="zoom-modal">
+  <span class="zoom-close">&times;</span>
+  <img class="zoomed-img" id="zoomedImg" src="" alt="Zoomed Image">
+</div>
+ </div>
+ <!-- ------------------------------------------------------------------------------------------------- -->
+            
+            <!-- Gallery Item 4 -->
+            <div class="gallery-item" data-category="business">
+                <div class="item-image">
+                    <img class="zoom-target"  src="https://mats-inc.com/media/catalog/product/m/i/michaels_door.png?width=265&height=265&store=default&image-type=image" alt="Corporate Logo Mat">
+                    <div class="item-overlay">
+                        <div class="item-tags">
+                            <span class="item-tag zoom-btn">Zoom in</span>
+                            <!-- <span class="item-tag">Professional</span> -->
+                        </div>
+                        <h3 class="item-title">Corporate Logo Mat</h3>
+                    </div>
+                </div>
+                <div class="item-content">
+                    <h3>Corporate Logo Mat</h3>
+                    <p>Professional mat with company logo for office entrance</p>
+                    <div class="item-meta">
+                        <!-- <span class="likes"><i class="fas fa-heart"></i> 78</span> -->
+                        <!-- <span>Design #B-087</span> -->
+                    </div>
+                </div>
+  <div id="zoomModal" class="zoom-modal">
+  <span class="zoom-close">&times;</span>
+  <img class="zoomed-img" id="zoomedImg" src="" alt="Zoomed Image">
+</div>
+ </div>
+ <!-- ------------------------------------------------------------------------------------------------- -->
+            
+            <!-- Gallery Item 5 -->
+            <div class="gallery-item" data-category="festival">
+                <div class="item-image">
+                    <img class="zoom-target" src="https://i.etsystatic.com/42252374/r/il/286fa2/6622904451/il_794xN.6622904451_fq5z.jpg" alt="Diwali Celebration Mat">
+                    <div class="item-overlay">
+                        <div class="item-tags">
+                            <span class="item-tag zoom-btn">Zoom in</span>
+                            <!-- <span class="item-tag">Diwali</span> -->
+                        </div>
+                        <h3 class="item-title">Diwali Celebration Mat</h3>
+                    </div>
+                </div>
+                <div class="item-content">
+                    <h3>Diwali Celebration Mat</h3>
+                    <p>Vibrant design with diyas and rangoli patterns</p>
+                    <div class="item-meta">
+                        <!-- <span class="likes"><i class="fas fa-heart"></i> 163</span> -->
+                        <!-- <span>Design #D-305</span> -->
+                    </div>
+                </div>
+ <div id="zoomModal" class="zoom-modal">
+  <span class="zoom-close">&times;</span>
+  <img class="zoomed-img" id="zoomedImg" src="" alt="Zoomed Image">
+</div>
+</div>
+
+<!-- ---------------------------------------------------------------------------------------------- -->
+            
+            <!-- Gallery Item 6 -->
+            <div class="gallery-item" data-category="wedding">
+                <div class="item-image">
+                    <img class="zoom-target" src="https://m.media-amazon.com/images/I/81i08TDh2EL._UF350,350_QL80_.jpg" alt="Mehendi Design Mat">
+                    <div class="item-overlay">
+                        <div class="item-tags">
+                            <span class="item-tag zoom-btn">Zoom in</span>
+                            <!-- <span class="item-tag">Mehendi</span> -->
+                        </div>
+                        <h3 class="item-title">Mehendi Design Mat</h3>
+                    </div>
+                </div>
+                <div class="item-content">
+                    <h3>Mehendi Design Mat</h3>
+                    <p>Intricate mehendi patterns for wedding ceremonies</p>
+                    <div class="item-meta">
+                        <!-- <span class="likes"><i class="fas fa-heart"></i> 112</span> -->
+                        <!-- <span>Design #W-156</span> -->
+                    </div>
+                </div>
+  <div id="zoomModal" class="zoom-modal">
+  <span class="zoom-close">&times;</span>
+  <img class="zoomed-img" id="zoomedImg" src="" alt="Zoomed Image">
+</div> 
+ </div>
+ <!-- ------------------------------------------------------------------------------------------------------- -->
+            
+            <!-- Gallery Item 7 -->
+            <div class="gallery-item" data-category="puja">
+                <div class="item-image">
+                    <img class="zoom-target" src="https://images.meesho.com/images/products/54743392/hhfpv_512.webp" alt="Om Symbol Mat">
+                    <div class="item-overlay">
+                        <div class="item-tags">
+                            <span class="item-tag zoom-btn">Zoom in</span>
+                            <!-- <span class="item-tag">Spiritual</span> -->
+                        </div>
+                        <h3 class="item-title">Om Symbol Mat</h3>
+                    </div>
+                </div>
+                <div class="item-content">
+                    <h3>Om Symbol Mat</h3>
+                    <p>Sacred Om symbol with floral accents for meditation</p>
+                    <div class="item-meta">
+                        <!-- <span class="likes"><i class="fas fa-heart"></i> 89</span> -->
+                        <!-- <span>Design #P-092</span> -->
+                    </div>
+                </div>
+  <div id="zoomModal" class="zoom-modal">
+  <span class="zoom-close">&times;</span>
+  <img class="zoomed-img" id="zoomedImg" src="" alt="Zoomed Image">
+</div> 
+ </div>
+ <!-- --------------------------------------------------------------------------------- -->
+
+  <div class="gallery-item" data-category="puja">
+                <div class="item-image">
+                    <img class="zoom-target" src="https://png.pngtree.com/png-clipart/20201212/ourlarge/pngtree-mat-clipart-floor-mat-door-mat-clipart-png-image_2539515.jpg" alt="Sacred Pooja Mat">
+                    <div class="item-overlay">
+                        <div class="item-tags">
+                            <span class="item-tag zoom-btn">Zoom in</span>
+                            <!-- <span class="item-tag">Traditional</span> -->
+                        </div>
+                        <h3 class="item-title">Sacred Puja Mat</h3>
+                    </div>
+                </div>
+                
+                <div class="item-content">
+                    <h3>Sacred Puja Mat</h3>
+                    <p>Traditional design with sacred symbols for prayer</p>
+                    <div class="item-meta">
+                        <!-- <span class="likes"><i class="fas fa-heart"></i> 95</span> -->
+                        <!-- <span>Design #P-045</span> -->
+                    </div>
+                </div>
+                <div id="zoomModal" class="zoom-modal">
+  <span class="zoom-close">&times;</span>
+  <img class="zoomed-img" id="zoomedImg" src="" alt="Zoomed Image">
+</div>
+</div>
+ <!-- ---------------------------------------------------------------------------------------------------------- -->
+            
+            <!-- Gallery Item 8 -->
+            <div class="gallery-item" data-category="personalized">
+                <div class="item-image">
+                    <img  class="zoom-target" src="https://i.ebayimg.com/images/g/tVcAAOSw9R1ZnBXm/s-l1600.webp" alt="Kids Room Mat">
+                    <div class="item-overlay">
+                        <div class="item-tags">
+                            <span class="item-tag zoom-btn">Zoom in</span>
+                            <!-- <span class="item-tag">Children</span> -->
+                        </div>
+                        <h3 class="item-title">Kids Room Mat</h3>
+                    </div>
+                </div>
+                <div class="item-content">
+                    <h3>Kids Room Mat</h3>
+                    <p>Colorful cartoon designs for children's rooms</p>
+                    <div class="item-meta">
+                        <!-- <span class="likes"><i class="fas fa-heart"></i> 134</span> -->
+                        <!-- <span>Design #K-201</span> -->
+                    </div>
+                </div>
+                <div id="zoomModal" class="zoom-modal">
+  <span class="zoom-close">&times;</span>
+  <img class="zoomed-img" id="zoomedImg" src="" alt="Zoomed Image">
+</div> 
+</div>
+<!-- ---------------------------------------------------------------------------------------------- -->
+<!-- --------------------------------------------------------------------------------------------------- -->
+
+
+
+
+
+ <div class="gallery-item" data-category="personalized">
+                <div class="item-image">
+                    <img  class="zoom-target" src="https://png.pngtree.com/png-vector/20241124/ourlarge/pngtree-beautiful-carpet-graphic-with-detailed-floral-motifs-png-image_14560685.png" alt="Kids Room Mat">
+                    <div class="item-overlay">
+                        <div class="item-tags">
+                            <span class="item-tag zoom-btn">Zoom in</span>
+                            <!-- <span class="item-tag">Children</span> -->
+                        </div>
+                        <h3 class="item-title">Wedding Mat</h3>
+                    </div>
+                </div>
+                <div class="item-content">
+                    <h3>Wedding Mat</h3>
+                    <p>Colorful cartoon designs for children's rooms</p>
+                    <div class="item-meta">
+                        <!-- <span class="likes"><i class="fas fa-heart"></i> 134</span> -->
+                        <!-- <span>Design #K-201</span> -->
+                    </div>
+                </div>
+                <div id="zoomModal" class="zoom-modal">
+  <span class="zoom-close">&times;</span>
+  <img class="zoomed-img" id="zoomedImg" src="" alt="Zoomed Image">
+</div> 
+</div>
+
+<!-- ------------------------------------------------------------------------------------ -->
+
+
+ <div class="gallery-item" data-category="personalized">
+                <div class="item-image">
+                    <img  class="zoom-target" src="https://png.pngtree.com/png-vector/20240411/ourlarge/pngtree-hand-knotted-tabriz-carpet-bedroom-for-children-s-room-cute-girls-png-image_12269511.png" alt="Kids Room Mat">
+                    <div class="item-overlay">
+                        <div class="item-tags">
+                            <span class="item-tag zoom-btn">Zoom in</span>
+                            <!-- <span class="item-tag">Children</span> -->
+                        </div>
+                        <h3 class="item-title">Special Room Mat</h3>
+                    </div>
+                </div>
+                <div class="item-content">
+                    <h3>Special Room Mat</h3>
+                    <p>Colorful cartoon designs for children's rooms</p>
+                    <div class="item-meta">
+                        <!-- <span class="likes"><i class="fas fa-heart"></i> 134</span> -->
+                        <!-- <span>Design #K-201</span> -->
+                    </div>
+                </div>
+                <div id="zoomModal" class="zoom-modal">
+  <span class="zoom-close">&times;</span>
+  <img class="zoomed-img" id="zoomedImg" src="" alt="Zoomed Image">
+</div> 
+</div>
+
+<!-- -------------------------------------------------------------------------------------------- -->
+
+<div class="gallery-item" data-category="personalized">
+                <div class="item-image">
+                    <img  class="zoom-target" src="https://png.pngtree.com/png-vector/20241203/ourlarge/pngtree-hand-knotted-rugs-adding-timeless-elegance-to-your-home-png-image_13513668.png" alt="Kids Room Mat">
+                    <div class="item-overlay">
+                        <div class="item-tags">
+                            <span class="item-tag zoom-btn">Zoom in</span>
+                            <!-- <span class="item-tag">Children</span> -->
+                        </div>
+                        <h3 class="item-title">Circle Room Mat</h3>
+                    </div>
+                </div>
+                <div class="item-content">
+                    <h3>Circle Room Mat</h3>
+                    <p>Colorful cartoon designs for children's rooms</p>
+                    <div class="item-meta">
+                        <!-- <span class="likes"><i class="fas fa-heart"></i> 134</span> -->
+                        <!-- <span>Design #K-201</span> -->
+                    </div>
+                </div>
+                <div id="zoomModal" class="zoom-modal">
+  <span class="zoom-close">&times;</span>
+  <img class="zoomed-img" id="zoomedImg" src="" alt="Zoomed Image">
+</div> 
+</div>
+
+<!-- ------------------------------------------------------------------------------------------- -->
+
+
+<div class="gallery-item" data-category="personalized">
+                <div class="item-image">
+                    <img  class="zoom-target" src="https://png.pngtree.com/png-vector/20240204/ourlarge/pngtree-carpet-rug-mat-png-image_11541323.png" alt="Kids Room Mat">
+                    <div class="item-overlay">
+                        <div class="item-tags">
+                            <span class="item-tag zoom-btn">Zoom in</span>
+                            <!-- <span class="item-tag">Children</span> -->
+                        </div>
+                        <h3 class="item-title">Carpet Pink  Mat</h3>
+                    </div>
+                </div>
+                <div class="item-content">
+                    <h3>Carpet Pink Mat</h3>
+                    <p>Colorful cartoon designs for children's rooms</p>
+                    <div class="item-meta">
+                        <!-- <span class="likes"><i class="fas fa-heart"></i> 134</span> -->
+                        <!-- <span>Design #K-201</span> -->
+                    </div>
+                </div>
+                <div id="zoomModal" class="zoom-modal">
+  <span class="zoom-close">&times;</span>
+  <img class="zoomed-img" id="zoomedImg" src="" alt="Zoomed Image">
+</div> 
+</div>
+    </div>
+    </section>
+          <section class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to Create Your Custom Mat?</h2>
+            <p>Design your perfect mat in minutes with our easy-to-use customization tool. Express your style for any occasion!</p>
+            <a href="/contact"><button class="cta-btn">Start Contact Now</button></a>
+        </div>
+    </section>
+
+
+     <script>
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const galleryItems = document.querySelectorAll(".gallery-item");
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        // Remove 'active' from all buttons
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        const category = button.getAttribute("data-category");
+
+        galleryItems.forEach(item => {
+          const itemCategory = item.getAttribute("data-category");
+
+          if (category === "all" || itemCategory === category) {
+            item.style.display = "block";
+          } else {
+            item.style.display = "none";
+          }
+        });
+      });
+    });
+  </script>
+
+
+
+
+    <!-- ------------------------------------------------------------------------------------------------------- -->
+     
+
+
+
+    <!-- ----------------------------------------- -->
+    <script>
+  // Get elements
+  const zoomButtons = document.querySelectorAll('.zoom-btn');
+  const zoomModal = document.getElementById('zoomModal');
+  const zoomedImg = document.getElementById('zoomedImg');
+  const closeBtn = document.querySelector('.zoom-close');
+
+  // For each zoom button
+  zoomButtons.forEach((btn, index) => {
+    btn.addEventListener('click', () => {
+      const parent = btn.closest('.item-image');
+      const img = parent.querySelector('img');
+      zoomedImg.src = img.src;
+      zoomModal.style.display = 'block';
+    });
+  });
+
+  // Close zoom
+  closeBtn.onclick = function() {
+    zoomModal.style.display = 'none';
+  }
+
+  // Click outside image closes
+  window.onclick = function(event) {
+    if (event.target == zoomModal) {
+      zoomModal.style.display = 'none';
+    }
+  }
+</script>
+
+
+    <!-- Gallery Modal -->
+    <div class="gallery-modal">
+        <div class="modal-content">
+            <div class="modal-close">
+                <i class="fas fa-times"></i>
+            </div>
+            <div class="modal-image">
+                <img src="" alt="Mat Design">
+            </div>
+            <div class="modal-info">
+                <div class="modal-header">
+                    <h2>Design Title</h2>
+                </div>
+                <div class="modal-tags">
+                    <span class="modal-tag">Wedding</span>
+                    <span class="modal-tag">Personalized</span>
+                    <span class="modal-tag">Premium</span>
+                </div>
+                <p class="modal-description">
+                    This beautiful custom mat features intricate traditional patterns with modern elements. Perfect for wedding entrances, it includes space for the couple's names and wedding date. Made with premium jute material that's durable and eco-friendly.
+                </p>
+                <div class="modal-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-ruler-combined"></i>
+                        </div>
+                        <div class="feature-text">
+                            <strong>Size:</strong> 24" x 36"
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-paint-roller"></i>
+                        </div>
+                        <div class="feature-text">
+                            <strong>Material:</strong> Premium Jute
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <div class="feature-text">
+                            <strong>Colors:</strong> 4 Color Printing
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <div class="feature-text">
+                            <strong>Delivery:</strong> 5-7 Days
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="action-btn customize-btn">
+                        <i class="fas fa-pencil-alt"></i> Customize This Design
+                    </button>
+                    <button class="action-btn close-btn">
+                        <i class="fas fa-times"></i> Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+ <%- include("navbar.ejs") %>

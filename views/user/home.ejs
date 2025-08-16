@@ -1,0 +1,751 @@
+
+  
+ <%- include("navbar.ejs") %>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+
+    <style>
+       
+
+        /* Hero Section */
+        
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 107, 53, 0.1) 100%);
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M20,20 Q40,5 60,20 T100,20 Q80,35 60,20 T20,20 Z" fill="none" stroke="%23D4AF37" stroke-width="0.5" opacity="0.3"/></svg>');
+            background-size: 300px;
+            opacity: 0.2;
+        }
+        
+        .hero-content {
+            max-width: 600px;
+            z-index: 2;
+            animation: fadeInLeft 1s ease-out;
+        }
+        
+        .hero h1 {
+            font-size: 4.5rem;
+            color: var(--maroon);
+            font-style: italic;
+            margin-bottom: 1rem;
+            font-family: 'Merriweather', serif;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            color: #555;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            font-style: italic;
+        }
+        
+        /* .hero-btn {
+            background: linear-gradient(to right, var(--orange), var(--red));
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+        }
+        
+        .hero-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 107, 53, 0.4);
+        }
+        
+        .hero-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+        
+        .hero-btn:hover::after {
+            left: 100%;
+        }
+         */
+
+         .hero-btn {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(90deg, #ff512f, #dd2476); /* Orange-Pink gradient */
+  color: white;
+  border: none;
+  padding: 15px 40px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: color 0.3s ease;
+  z-index: 1;
+  box-shadow: 0 10px 25px rgba(221, 36, 118, 0.3);
+}
+
+.hero-btn::before,
+.hero-btn::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.25); /* Solid white with some transparency */
+  transition: all 0.5s ease;
+  z-index: 0;
+}
+
+.hero-btn::before {
+  top: 0;
+  left: 0;
+  border-top-left-radius: 40px;
+  border-bottom-right-radius: 20px;
+}
+
+.hero-btn::after {
+  bottom: 0;
+  right: 0;
+  border-top-left-radius: 20px;
+  border-bottom-right-radius: 40px;
+}
+
+.hero-btn:hover::before,
+.hero-btn:hover::after {
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.3); /* Lighter full overlay on hover */
+}
+
+.hero-btn:hover {
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(221, 36, 118, 0.5);
+}
+
+        .hero-image {
+            width: 50%;
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .mat-frame {
+            /* border: 15px solid var(--gold); */
+            border-radius:10px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .mat-frame::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23D4AF37" opacity="0.1"/><path d="M0,50 Q25,30 50,50 T100,50 Q75,70 50,50 T0,50 Z" fill="none" stroke="%238B0000" stroke-width="1" opacity="0.2"/></svg>');
+        }
+        
+        .mat-img {
+            width: 100%;
+            height: 500px;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .mat-frame:hover .mat-img {
+            transform: scale(1.05);
+        }
+        
+        /* Categories Section */
+        .categories {
+            padding: 6rem 2rem;
+            background-color: white;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--maroon);
+            font-family: 'Merriweather', serif;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--gold), var(--orange));
+            border-radius: 2px;
+        }
+        
+        .category-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .category-card {
+            width: 270px;
+            height: 320px;
+            perspective: 1000px;
+        }
+        
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+        
+        .category-card:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        
+        .card-front {
+            background: linear-gradient(45deg, var(--teal), var(--light-teal));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .category-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .card-front h3 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .card-back {
+            background: white;
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .card-back h3 {
+            color: var(--maroon);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .card-back p {
+            color: #555;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, rgba(255, 235, 183, 0.3) 0%, rgba(199, 240, 219, 0.3) 100%);
+            position: relative;
+        }
+        
+        .features-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            background: white;
+            width: 250px;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .feature-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .feature-card:nth-child(1) { transition-delay: 0.1s; }
+        .feature-card:nth-child(2) { transition-delay: 0.2s; }
+        .feature-card:nth-child(3) { transition-delay: 0.3s; }
+        .feature-card:nth-child(4) { transition-delay: 0.4s; }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--orange);
+        }
+        
+        .feature-card h3 {
+            color: var(--teal);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .feature-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 6rem 2rem;
+            background: white;
+        }
+        
+        .testimonial-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            height: 400px;
+        }
+        
+        .testimonial-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .testimonial-slide.active {
+            opacity: 1;
+        }
+        
+        .customer-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            /* border: 5px solid var(--light-gold); */
+            margin-bottom: 20px;
+            object-fit: cover;
+        }
+        
+        .stars {
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+            font-style: italic;
+            max-width: 600px;
+            margin-bottom: 20px;
+        }
+        
+        .customer-name {
+            font-weight: 600;
+            color: var(--maroon);
+            font-size: 1.2rem;
+        }
+        
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ddd;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-dot.active {
+            background-color: var(--orange);
+            transform: scale(1.2);
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, var(--maroon) 0%, var(--red) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="5" fill="%23ffffff" opacity="0.1"/></svg>');
+            background-size: 40px;
+        }
+        
+        .cta h2 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .cta p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+        
+        .cta-btn {
+            background: var(--gold);
+            color: var(--maroon);
+            border: none;
+            padding: 15px ;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-btn:hover {
+            background: white;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+        
+        .cta-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 20px;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: rotate(25deg);
+            transition: all 0.6s;
+        }
+        
+        .cta-btn:hover::after {
+            left: 120%;
+        }
+        
+        /* Footer */
+        
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 100px;
+                padding-bottom: 50px;
+            }
+            
+            .hero-content {
+                margin-bottom: 50px;
+            }
+            
+            .hero-image {
+                width: 80%;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+        
+    </style>
+
+
+    <link rel="stylesheet" href="">
+    
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>𐌐𐍂𐌹𐌽𐍄𐌴𐌳   𐌼𐌀𐍄𐍃</h1>
+            <p>Explore our versatile collection of Wedding Mats, Puja Mats, Office Mats, and Daily Use Mats – crafted for elegance, comfort, and durability. From traditional ceremonies to modern workspaces, our mats add a perfect touch of style and utility to every space.
+maratit de.</p>
+       <a href="/gallery"><button class="hero-btn">Start Designing</button></a>
+        </div>
+        <div class="hero-image">
+            <div class="mat-frame">
+                <img class="mat-img" src="https://t4.ftcdn.net/jpg/12/16/78/75/360_F_1216787510_iedAxvzkWmcRyHbSBiPJdjGVRZrvpAh6.jpg">
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <h2 class="section-title">Explore Our Categories</h2>
+        <div class="category-container">
+            <div class="category-card">
+                <div class="card-inner">
+                    <div class="card-front" style="background: linear-gradient(45deg, var(--orange), var(--light-orange));">
+                        <i class="fa-solid fa-signature category-icon"></i>
+                        <h3>Custom Name Mats</h3>
+                    </div>
+                    <div class="card-back">
+                        <!-- <h3>Name Mats</h3> -->
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPBEXN7eZaQYRMYVdhBz7YNvsI50G8iLakBA&s" alt="">
+                        <h6>Personalize with names for weddings, birthdays, and special occasions. Durable and beautiful designs.</h6>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="category-card">
+                <div class="card-inner">
+                    <div class="card-front" style="background: linear-gradient(45deg, var(--maroon), #b85c5c);">
+                        <i class="fa-solid fa-heart category-icon"></i>
+                        <h3>Wedding Mats</h3>
+                    </div>
+                    <div class="card-back">
+                        <!-- <h3>Wedding Mats</h3> -->
+                        <img src="https://png.pngtree.com/png-vector/20240803/ourlarge/pngtree-elegant-red-carpet-roll-for-exclusive-premieres-png-image_13347488.png" alt="">
+                        <h6>Elevate your wedding decor with beautifully designed mats featuring couple names and wedding dates.</h6>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="category-card">
+                <div class="card-inner">
+                    <div class="card-front" style="background: linear-gradient(45deg, var(--teal), var(--light-teal));">
+                        <i class="fa-solid fa-om category-icon"></i>
+                        <h3>Puja Mats</h3>
+                    </div>
+                    <div class="card-back">
+                        <!-- <h3>Pooja Mats</h3> -->
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7XwUqW-aqNbxB1fWjz_ywls807rDNBObDVg&s" alt="">
+                        <h6>Sacred designs for your prayer space. Enhance your spiritual experience with our special collection.</h6>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="category-card">
+                <div class="card-inner">
+                    <div class="card-front" style="background: linear-gradient(45deg, var(--red), #f18c8c);">
+                        <i class="fa-solid fa-briefcase category-icon"></i>
+                        <h3>Office Mats</h3>
+                    </div>
+                    <div class="card-back">
+                        <!-- <h3>Business Mats</h3> -->
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3d5ANE56mUnkAsLeH1XgFzhkVNE9FJx-xIg&s" alt="">
+                        <h6>Promote your brand with custom printed mats. Perfect for offices, events, and corporate gifting.</h6>
+                    </div>
+                </div>
+            </div>
+
+             <div class="category-card">
+                <div class="card-inner">
+                    <div class="card-front" style="background: linear-gradient(45deg, var(--red), #8e6868);">
+                        <i class="fa-solid fa-face-smile category-icon"></i>
+                        <h3>Yoga Mats</h3>
+                    </div>
+                    <div class="card-back">
+                        <!-- <h3>Business Mats</h3> -->
+                        <img src="https://png.pngtree.com/thumb_back/fw800/background/20221220/pngtree-foam-gym-mats-in-red-for-fitness-yoga-and-pilates-photo-image_15579782.jpg" alt="">
+                        <h6>Promote your brand with custom printed mats. Perfect for offices, events, and corporate gifting.</h6>
+                    </div>
+                </div>
+            </div>
+
+             <div class="category-card">
+                <div class="card-inner">
+                    <div class="card-front" style="background: linear-gradient(45deg, var(--red), #d11f1f);">
+                        <i class="fa-solid fa-dumbbell category-icon"></i>
+                        <h3>Gym Mats</h3>
+                    </div>
+                    <div class="card-back">
+                        <!-- <h3>Business Mats</h3> -->
+                        <img src="https://png.pngtree.com/thumb_back/fw800/background/20220217/pngtree-foam-roller-on-mat-health-club-leisure-gym-photo-image_21482190.jpg" alt="">
+                        <h6>Promote your brand with custom printed mats. Perfect for offices, events, and corporate gifting.</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2 class="section-title">Why Choose Us?</h2>
+        <div class="features-container">
+            <div class="feature-card">
+                <i class="fa-solid fa-truck-fast feature-icon"></i>
+                <h3>Fast Delivery</h3>
+                <p>Get your custom mats delivered within 5-7 business days across India.</p>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fa-solid fa-shield-halved feature-icon"></i>
+                <h3>Durable Quality</h3>
+                <p>Premium materials that withstand daily use and maintain vibrant colors.</p>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fa-solid fa-palette feature-icon"></i>
+                <h3>Custom Design</h3>
+                <p>Create your unique design with our easy-to-use online design tool.</p>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fa-solid fa-boxes-stacked feature-icon"></i>
+                <h3>Bulk Orders</h3>
+                <p>Special discounts for bulk orders. Perfect for weddings and events.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <h2 class="section-title">Customer Stories</h2>
+        <div class="testimonial-container">
+            <div class="testimonial-slide active">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330" alt="Customer" class="customer-img">
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <p class="testimonial-text">"The wedding mats we ordered were absolutely stunning! The quality exceeded our expectations, and all our guests were impressed. Thank you MatCraft for making our special day even more memorable!"</p>
+                <p class="customer-name">- Priya Sharma, Ahilyanagar</p>
+            </div>
+            
+            <div class="testimonial-slide">
+                <img src="https://www.pngitem.com/pimgs/m/404-4042710_circle-profile-picture-png-transparent-png.png" alt="Customer" class="customer-img">
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <p class="testimonial-text">"I ordered custom pooja mats for our temple and they are beautiful. The colors are vibrant and the material is perfect for daily use. The delivery was quick too. Highly recommended!"</p>
+                <p class="customer-name">- Raj Patel, Pune</p>
+            </div>
+            
+            <div class="testimonial-slide">
+                <img src="https://www.kindpng.com/picc/m/271-2711764_girl-image-in-circle-hd-png-download.png" alt="Customer" class="customer-img">
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star-half-stroke"></i>
+                </div>
+                <p class="testimonial-text">"We used MatCraft for our corporate event giveaways. The custom printed mats with our logo were a huge hit! Great quality and excellent customer service."</p>
+                <p class="customer-name">- Neha Kapoor, Nashik</p>
+            </div>
+        </div>
+        <div class="testimonial-nav">
+            <div class="nav-dot active"></div>
+            <div class="nav-dot"></div>
+            <div class="nav-dot"></div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+   <section class="cta">
+    <h2>Ready to Create Your Custom Mat?</h2>
+    <p>Design your perfect mat in minutes with our easy-to-use customization tool. Express your style for any occasion!</p>
+    <a href="/contact" class="cta-btn">Customize Your Mat Now</a>
+</section>
+
+    <!-- Footer -->
+    <%- include("footer.ejs") %>

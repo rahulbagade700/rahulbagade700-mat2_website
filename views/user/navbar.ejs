@@ -1,0 +1,363 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MatCraft - Custom Printed Mats</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+         <!-- <header>
+        <nav class="navbar">
+            <div class="logo">
+                <div class="logo-icon">🧵</div>
+                <div class="logo-text">MatCraft</div>
+            </div>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/about">About Us</a>
+                <a href="/categories">Our Categories</a>
+                <a href="/gallery">Mat-Gallery</a>
+                <a href="/contact">Contact</a>
+            </div>
+        </nav>
+    </header> -->
+
+
+
+      <style>
+    :root {
+            --maroon: #092b8a;
+            --orange: #FF6B35;
+            --teal: #2E8B57;
+            --gold: #D4AF37;
+            --red: #c29094;
+            --light-gold: #FFEBB7;
+            --light-orange: #FFD8BE;
+            --light-teal: #C7F0DB;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fef9f1;
+            color: #333;
+            overflow-x: hidden;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23fef9f1"/><path d="M0,0 Q50,10 100,0 T100,100 Q50,90 0,100 T0,0 Z" fill="%23ffe7c7" opacity="0.2"/></svg>');
+            background-size: cover;
+        }
+        
+        /* Header Styles */
+    header {
+  background: linear-gradient(135deg, var(--maroon) 0%, var(--red) 100%);
+  padding: 1rem 2rem;
+  position: fixed;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-text {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: white;
+  font-family: 'Merriweather', serif;
+}
+
+.logo-icon {
+  color: var(--gold);
+  font-size: 2rem;
+  animation: rotate 8s infinite linear;
+}
+
+.logo-icon img {
+  width: 40px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  padding-bottom: 5px;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--gold);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* Hamburger Menu */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.hamburger div {
+  width: 25px;
+  height: 3px;
+  background-color: white;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    background-color: rgba(0,0,0,0.85);
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    padding: 1rem;
+    border-radius: 10px;
+    gap: 1rem;
+    z-index: 999;
+    width: 200px;
+  }
+
+  .nav-links a {
+    padding: 8px 0;
+    font-size: 1rem;
+    color: white;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+}
+
+  </style>
+    <style>
+    #cursorCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      width: 100%;
+      height: 100%;
+      z-index: 9999;
+    }
+    body {
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="cursorCanvas"></canvas>
+
+
+<header>
+  <nav class="navbar">
+    <div class="logo">
+      <div class="logo-icon">🧵
+        <!-- <img src="ganesh.png" alt=""> -->
+      </div>
+
+      <!-- 🧵 -->
+      <a href="/"><div class="logo-text">MatCraft</div></a>
+    </div>
+
+    <div class="hamburger" onclick="toggleMenu()">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+
+    <div class="nav-links" id="navLinks">
+      <a href="/">Home</a>
+      <a href="/about">About Us</a>
+      <a href="/categories">Our Categories</a>
+      <a href="/blog">Blog</a>
+      <a href="/gallery">Mat-Gallery</a>
+      <a href="/contact">Contact</a>
+    </div>
+  </nav>
+</header>
+<script>
+  function toggleMenu() {
+    const nav = document.getElementById("navLinks");
+    nav.classList.toggle("active");
+  }
+</script>
+
+
+<script>
+  function toggleMenu() {
+    const navLinks = document.getElementById('navLinks');
+    navLinks.classList.toggle('active');
+  }
+</script>  
+  <script>
+    (() => {
+      const canvas = document.getElementById('cursorCanvas');
+      const ctx = canvas.getContext('2d');
+      let W, H;
+
+      function resize() {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      const colorPalette = [
+        '139, 0, 0',     // maroon
+        '255, 107, 53',  // orange
+        '46, 139, 87',   // teal
+        '212, 175, 55',  // gold
+        '230, 57, 70'    // red
+      ];
+
+      class Particle {
+        constructor(x, y) {
+          this.x = x;
+          this.y = y;
+          this.vx = (Math.random() - 0.5) * 2;
+          this.vy = (Math.random() - 0.5) * 2 - 1;
+          this.life = 30 + Math.random() * 20;
+          this.size = 2 + Math.random() * 3;
+          const color = colorPalette[Math.floor(Math.random() * colorPalette.length)];
+          this.color = `rgba(${color}, 0.8)`;
+        }
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+          this.vy += 0.05;
+          this.life--;
+        }
+        draw(ctx) {
+          ctx.globalAlpha = Math.max(this.life / 50, 0);
+          ctx.fillStyle = this.color;
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      class Ring {
+        constructor(x, y, options = {}) {
+          this.x = x;
+          this.y = y;
+          this.radius = 0;
+          this.opacity = 1;
+          this.lineWidth = options.lineWidth || 2;
+          this.color = options.color || '255, 107, 53';
+          this.growth = options.growth || 2;
+          this.fade = options.fade || 0.02;
+        }
+        update() {
+          this.radius += this.growth;
+          this.opacity -= this.fade;
+        }
+        draw(ctx) {
+          if (this.opacity <= 0) return;
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${this.color}, ${this.opacity})`;
+          ctx.lineWidth = this.lineWidth;
+          ctx.stroke();
+        }
+      }
+
+      const particles = [];
+      const rings = [];
+      let mouseX = 0, mouseY = 0;
+
+      function spawnParticles(count = 5) {
+        for (let i = 0; i < count; i++) {
+          particles.push(new Particle(mouseX, mouseY));
+        }
+      }
+
+      function spawnRing(style = {}) {
+        rings.push(new Ring(mouseX, mouseY, style));
+      }
+
+      window.addEventListener('mousemove', e => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        spawnParticles(3);
+      });
+
+      window.addEventListener('click', e => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        spawnParticles(20);
+        spawnRing({ color: '255, 107, 53' }); // orange ring
+        spawnRing({
+          color: '212, 175, 55', // gold ring
+          lineWidth: 1.5,
+          growth: 3,
+          fade: 0.015
+        });
+      });
+
+      function animate() {
+        ctx.clearRect(0, 0, W, H);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          particles[i].update();
+          particles[i].draw(ctx);
+          if (particles[i].life <= 0) particles.splice(i, 1);
+        }
+
+        for (let i = rings.length - 1; i >= 0; i--) {
+          rings[i].update();
+          rings[i].draw(ctx);
+          if (rings[i].opacity <= 0) rings.splice(i, 1);
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    })();
+  </script>
+
+
+
